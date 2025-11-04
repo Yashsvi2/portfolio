@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yashsvi Kuhikar | Portfolio</title>
+<meta name="description" content="Portfolio of Yashsvi Kuhikar — Computer Engineering student passionate about technology, art, and innovation.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --primary:#1f7aea;
+    --bg:#f7f8fb;
+    --text:#111827;
+    --card:#fff;
+    --muted:#6b7280;
+    --radius:12px;
+    --shadow:0 6px 24px rgba(0,0,0,0.08);
+  }
+
+  /* DARK THEME */
+  body.dark{
+    --bg:#0f172a;
+    --text:#f8fafc;
+    --card:#1e293b;
+    --muted:#cbd5e1;
+    --shadow:0 6px 24px rgba(255,255,255,0.05);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s;}
+
+  /* NAVBAR */
+  header{position:fixed;top:0;width:100%;background:var(--card);box-shadow:var(--shadow);z-index:1000;transition:background .3s;}
+  nav{display:flex;justify-content:center;align-items:center;gap:1.5rem;flex-wrap:wrap;padding:1rem;}
+  nav a{color:var(--text);text-decoration:none;font-weight:500;transition:.3s;}
+  nav a:hover,nav a.active{color:var(--primary);}
+  #theme-toggle{cursor:pointer;background:var(--primary);color:#fff;border:none;padding:.5rem .8rem;border-radius:8px;font-weight:500;transition:.3s;}
+  #theme-toggle:hover{background:#155ed0;}
+
+  main{margin-top:90px;}
+  section{padding:80px 20px;max-width:1100px;margin:auto;scroll-margin-top:100px;}
+  h1,h2{text-align:center;color:var(--primary);margin-bottom:1rem;}
+  .card{background:var(--card);padding:2rem;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:2rem;transition:background .3s,box-shadow .3s;}
+  
+  /* HOME */
+  #home{text-align:center;}
+  #home h1{font-size:2rem;margin-bottom:1rem;}
+  .profile-pic{width:200px;height:200px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow);}
+  .btn{display:inline-block;padding:.7rem 1.2rem;margin-top:1.2rem;border-radius:8px;background:var(--primary);color:white;text-decoration:none;transition:.3s;}
+  .btn:hover{background:#155ed0;}
+  
+  /* ABOUT */
+  #about p{max-width:850px;margin:auto;text-align:center;}
+  
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem;}
+  .gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:10px;transition:transform .2s;}
+  .gallery-grid img:hover{transform:scale(1.05);}
+  
+  /* PROJECT */
+  #project{text-align:center;}
+  #cert-preview img{max-width:300px;margin:1rem auto;display:block;border-radius:8px;}
+  #cert-input{margin:1rem;}
+  
+  /* CONTACT */
+  form{max-width:500px;margin:auto;display:flex;flex-direction:column;gap:1rem;}
+  input,textarea{padding:.8rem;border-radius:8px;border:1px solid #ccc;font-size:1rem;background:var(--bg);color:var(--text);}
+  textarea{resize:vertical;min-height:100px;}
+  .feedback{color:var(--primary);text-align:center;margin-top:.5rem;}
+
+  /* SOCIAL LINKS */
+  .social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .social-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--primary);
+    border-radius: 8px;
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+  }
+  .social-btn img {
+    width: 22px;
+    height: 22px;
+    filter: invert(35%) sepia(100%) saturate(2000%) hue-rotate(200deg);
+    transition: transform 0.3s;
+  }
+  .social-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-3px);
+  }
+  .social-btn:hover img {
+    filter: invert(1);
+    transform: scale(1.1);
+  }
+  .linkedin:hover { background: #0a66c2; }
+  .instagram:hover { background: linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4); }
+  .gmail:hover { background: #d93025; }
+
+  /* FOOTER */
+  footer{text-align:center;padding:1rem;color:var(--muted);}
+  
+  /* RESPONSIVE */
+  @media(max-width:700px){
+    #home h1{font-size:1.5rem;}
+    .profile-pic{width:150px;height:150px;}
+    nav{gap:1rem;}
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <nav>
+    <a href="#home" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#project">Project</a>
+    <a href="#contact">Contact</a>
+    <button id="theme-toggle">🌙 Dark Mode</button>
+  </nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="home">
+    <div class="card">
+      <h1>Heyy WELCOME<br>I am <span style="color:var(--primary);">Yashsvi Kuhikar</span></h1>
+      <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+      <p style="margin-top:1rem;">I’m a Computer Engineering student passionate about technology, creativity, and continuous learning.</p>
+      <a href="#about" class="btn">About Me</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="card">
+      <h2>About Me</h2>
+      <p>I am a Computer Engineering student at Fr. Conceicao Rodrigues College of Engineering, Bandra. My interests span across electronics, programming languages, and innovative tech applications. Beyond academics, I enjoy playing basketball and board games like carom and cards, and exploring more into tech firm. I love kathak and it’s been my life. Shopping and making more memories with special ones has always been an integral part of my life. I love watching movies and listening to music to unwind and stay inspired. I love art in form of drawing and sculptures.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="card">
+      <h2>My Art Gallery</h2>
+      <p style="text-align:center;">Here are some of my artworks that reflect my love for creativity and art.</p>
+      <div class="gallery-grid">
+        <img src="art1.jpg" alt="Art 1">
+        <img src="art2.jpg" alt="Art 2">
+        <img src="art3.jpg" alt="Art 3">
+        <img src="art4.jpg" alt="Art 4">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT -->
+  <section id="project">
+    <div class="card">
+      <h2>Project: Bit N Build</h2>
+      <p>A space to showcase my project and certificate.</p>
+      <img src="Certificate.jpg" alt="certificate" style="height: 150px; width: 250px;">
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="card">
+      <h2>Contact Me</h2>
+      <p style="text-align:center;">Have a question or just want to say hi? Connect with me!</p>
+      <form id="contact-form" novalidate>
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="text" id="contactField" placeholder="Your Contact (email or phone)" required>
+        <textarea id="message" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn">Send Message</button>
+        <button type="reset" class="btn" style="background:transparent;border:1px solid var(--primary);color:var(--primary);">Reset</button>
+        <p id="feedback" class="feedback"></p>
+      </form>
+
+      <!-- SOCIAL LINKS -->
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/yashsvi-kuhikar-074980390" target="_blank" class="social-btn linkedin">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"> LinkedIn
+        </a>
+        <a href="https://www.instagram.com/yashsvi_398" target="_blank" class="social-btn instagram">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"> Instagram
+        </a>
+        <!-- <a href="mailto:iammyself19yes@gmail.com" class="social-btn gmail">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Gmail"> Gmail
+        </a> -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Yashsvi Kuhikar | All Rights Reserved
+</footer>
+
+<script>
+  // Active link highlighting while scrolling
+  const sections=document.querySelectorAll("section");
+  const navLinks=document.querySelectorAll("nav a");
+  window.addEventListener("scroll",()=>{
+    let current="";
+    sections.forEach(section=>{
+      const sectionTop=section.offsetTop-150;
+      if(scrollY>=sectionTop){current=section.getAttribute("id");}
+    });
+    navLinks.forEach(link=>{
+      link.classList.remove("active");
+      if(link.getAttribute("href")==="#"+current){link.classList.add("active");}
+    });
+  });
+
+  // Set year
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  // Certificate upload
+  const input=document.getElementById("cert-input");
+  const preview=document.getElementById("cert-preview");
+  const removeBtn=document.getElementById("remove-cert");
+
+  input.addEventListener("change",()=>{
+    preview.innerHTML="";
+    const file=input.files[0];
+    if(!file)return;
+    if(file.type.startsWith("image/")){
+      const img=document.createElement("img");
+      img.src=URL.createObjectURL(file);
+      preview.appendChild(img);
+      removeBtn.style.display="inline-block";
+    }else if(file.type==="application/pdf"){
+      const p=document.createElement("p");
+      p.textContent=`PDF Selected: ${file.name}`;
+      preview.appendChild(p);
+      removeBtn.style.display="inline-block";
+    }else{
+      preview.textContent="Unsupported file type.";
+    }
+  });
+
+  removeBtn.addEventListener("click",()=>{
+    input.value="";
+    preview.innerHTML="";
+    removeBtn.style.display="none";
+  });
+
+  // Contact form validation
+  const form=document.getElementById("contact-form");
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=document.getElementById("name").value.trim();
+    const contact=document.getElementById("contactField").value.trim();
+    const message=document.getElementById("message").value.trim();
+    const feedback=document.getElementById("feedback");
+    const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex=/^[0-9 +()-]{7,20}$/;
+
+    if(name.length<2){feedback.textContent="Enter a valid name.";return;}
+    if(!(emailRegex.test(contact)||phoneRegex.test(contact))){feedback.textContent="Enter a valid email or phone.";return;}
+    if(message.length<10){feedback.textContent="Message must be at least 10 characters.";return;}
+    feedback.textContent="Thank you! Your message has been recorded (demo only).";
+    form.reset();
+  });
+
+  // Dark / Light mode toggle
+  const toggle=document.getElementById("theme-toggle");
+  toggle.addEventListener("click",()=>{
+    document.body.classList.toggle("dark");
+    if(document.body.classList.contains("dark")){
+      toggle.textContent="☀️ Light Mode";
+    }else{
+      toggle.textContent="🌙 Dark Mode";
+    }
+  });
+</script>
+</body>
+</html>
